@@ -1,0 +1,56 @@
+/* Result 1: one gauge per model, a strip for the stopped run, the mean line at 100 percent, two facts. */
+.cc-r1 .cc-vista { padding: clamp(16px, 2.2vw, 34px) clamp(16px, 2.6vw, 40px) clamp(18px, 2.4vw, 34px); }
+
+.r1-cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: clamp(6px, 1vw, 12px); }
+.r1-titulo { font-variant: small-caps; letter-spacing: 0.1em; color: var(--sepia); font-size: 0.95rem; }
+
+.r1-grade { display: grid; grid-template-columns: minmax(8rem, 11.5rem) minmax(5rem, 8.5rem) minmax(0, 1fr) minmax(3.6rem, auto); column-gap: clamp(10px, 1.5vw, 22px); row-gap: clamp(12px, 1.5vw, 20px); align-items: center; }
+.r1-linha { display: contents; }
+
+.r1-topo { grid-column: 3; position: relative; height: 2.4rem; }
+.r1-media { position: absolute; bottom: 2px; transform: translateX(-50%); white-space: nowrap; }
+.r1-media-in { display: inline-block; position: relative; font-size: 0.92rem; line-height: 1; padding: 0.42em 0.8em 0.46em; border-radius: 999px; background: rgba(var(--ouro-rgb), 0.3); border: 1px solid var(--ouro-escuro); color: var(--nanquim); }
+.r1-media-in::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 9px; height: 9px; background: #ece1b3; border-right: 1px solid var(--ouro-escuro); border-bottom: 1px solid var(--ouro-escuro); transform: translateX(-50%) rotate(45deg); }
+.r1-media-in b { font-weight: 650; }
+
+.r1-nome { grid-column: 1; display: grid; gap: 0.05em; line-height: 1.15; }
+.r1-nome b { font-weight: 650; font-size: clamp(1.05rem, 0.45vw + 0.92rem, 1.35rem); }
+.r1-nome span { font-size: 0.84rem; font-style: italic; color: var(--sepia); }
+
+.r1-fita { grid-column: 2; display: flex; gap: 2px; height: 22px; }
+.r1-c { --lig: 0; flex: 1 1 0; min-width: 0; border-radius: 2px; border: 1px solid color-mix(in srgb, var(--nanquim) calc(25% + var(--lig) * 55%), transparent); background: color-mix(in srgb, var(--ouro) calc(var(--lig) * 100%), rgba(var(--tinta-rgb), 0.07)); }
+.r1-c.lig { --lig: 1; }
+
+.r1-pista { grid-column: 3; position: relative; height: clamp(28px, 2.6vw, 36px); background: rgba(var(--tinta-rgb), 0.06); border-radius: 3px; }
+.r1-zona { position: absolute; left: 0; top: 0; bottom: 0; width: 66.667%; background: rgba(var(--ouro-rgb), 0.13); border-radius: 3px 0 0 3px; }
+.r1-cheio { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(180deg, #f6c42a, var(--ouro)); box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.13); border-radius: 3px 0 0 3px; }
+.r1-sobra { position: absolute; top: 0; bottom: 0; width: 0; background: repeating-linear-gradient(135deg, var(--nanquim) 0 3px, var(--ouro) 3px 8px); border-radius: 0 3px 3px 0; }
+.r1-cem { position: absolute; left: 66.667%; top: -7px; bottom: -7px; width: 0; border-left: 2px solid var(--nanquim); pointer-events: none; }
+
+.r1-valor { grid-column: 4; display: flex; align-items: baseline; justify-content: flex-end; gap: 0.1em; font-weight: 600; font-size: clamp(1.35rem, 1vw + 0.95rem, 2rem); line-height: 1; color: var(--ouro-escuro); }
+.r1-v { font-weight: 600; min-width: 2.2ch; text-align: right; }
+.r1-valor span { font-size: 0.62em; }
+
+.r1-regua { grid-column: 3; position: relative; height: 1.5rem; border-top: 1.5px solid rgba(var(--tinta-rgb), 0.5); margin-top: -4px; }
+.r1-regua-in { position: absolute; inset: 0; }
+.r1-regua span { position: absolute; top: 0; transform: translateX(-50%); padding-top: 7px; font-size: 0.82rem; line-height: 1; color: var(--sepia); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
+.r1-regua span::before { content: ""; position: absolute; left: 50%; top: 0; width: 1.5px; height: 5px; background: rgba(var(--tinta-rgb), 0.5); }
+.r1-regua span.cem { color: var(--nanquim); font-weight: 650; }
+.r1-regua span:last-child { transform: translateX(-85%); }
+.r1-regua span:last-child::before { left: 85%; }
+
+.r1-fatos { list-style: none; margin: clamp(12px, 1.6vw, 20px) 0 0; padding: clamp(10px, 1.3vw, 16px) 0 0; border-top: 1px dashed var(--regua); display: flex; flex-wrap: wrap; gap: 8px clamp(18px, 3vw, 44px); }
+.r1-fatos li { display: inline-flex; align-items: center; gap: 0.55em; font-size: clamp(0.9rem, 0.3vw + 0.82rem, 1.1rem); color: var(--nanquim); }
+.r1-fatos li:first-child .ic { color: var(--ouro-escuro); }
+.r1-fatos li:last-child .ic { color: var(--sepia); }
+
+/* narrow figure: name and value on one line, the strip and the gauge each on a line of their own */
+.cc-b-estreito .r1-grade { grid-template-columns: minmax(0, 1fr) auto; }
+.cc-b-estreito .r1-topo, .cc-b-estreito .r1-regua { grid-column: 1 / -1; }
+.cc-b-estreito .r1-linha { display: grid; grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto; row-gap: 8px; align-items: end; }
+.cc-b-estreito .r1-nome { grid-row: 1; grid-column: 1; }
+.cc-b-estreito .r1-valor { grid-row: 1; grid-column: 2; }
+.cc-b-estreito .r1-fita { grid-row: 2; grid-column: 1 / -1; height: 14px; }
+.cc-b-estreito .r1-pista { grid-row: 3; grid-column: 1 / -1; }
+.cc-b-estreito .r1-regua { margin-right: 0; }
+.cc-b-estreito .r1-titulo { font-size: 0.85rem; }

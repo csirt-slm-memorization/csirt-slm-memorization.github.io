@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Link preview card (1200x630), rendered into og.png</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { display: grid; grid-template-columns: 690px 1fr; }
+  .cartao-texto { padding: 48px 0 40px 62px; display: flex; flex-direction: column; justify-content: center; gap: 14px; position: relative; z-index: 2; }
+  .cartao-texto .sobretitulo { margin: 0; text-align: left; font-size: 17px; }
+  .cartao-texto h1 { font-size: 37px; text-align: left; margin: 0; max-width: none; line-height: 1.1; }
+  .cartao-texto .lema { margin: 4px 0 0; text-align: left; font-size: 23px; color: var(--nanquim); max-width: 610px; }
+  .cartao-texto .lema::before, .cartao-texto .lema::after { display: none; }
+  .cartao-texto .lema em { color: var(--vermelho); }
+  .cartao-autores { margin: 8px 0 0; font-size: 19px; color: var(--sepia); }
+  .cartao-marca { display: flex; align-items: center; gap: 10px; font-variant: small-caps; letter-spacing: 0.06em; margin-top: 8px; font-size: 20px; }
+  .cartao-marca img { border-radius: 8px; }
+  .moldura { position: absolute; inset: 14px; border: 1px solid var(--regua); outline: 1px solid var(--regua); outline-offset: -6px; pointer-events: none; z-index: 3; }
+  .palco-og { position: relative; }
+  #quadro { position: absolute; left: -22px; top: 46px; width: 520px; height: 540px; }
+  #quadro text { font-family: var(--serif); fill: #17222c; }
+</style>
+</head>
+<body>
+<div class="moldura"></div>
+<div class="cartao-texto">
+  <p class="sobretitulo">BRACIS 2026 &middot; Lecture Notes in Computer Science</p>
+  <h1>Decomposing Memorization Reduction in Privacy-Preserving Fine-Tuning of&nbsp;SLMs for&nbsp;CSIRTs</h1>
+  <p class="lema">Fewer optimizer updates alone reproduce the memorization drop. <em><span style="white-space: nowrap">DP-SGD</span> adds the guarantee, not more reduction.</em></p>
+  <p class="cartao-autores">Cristhian Kapelinski, Diego Kreutz</p>
+  <p class="cartao-marca"><img src="assets/logos/marca.png" alt="" width="34" height="34"> CSIRT SLM Memorization</p>
+</div>
+<div class="palco-og">
+  <svg id="quadro" viewBox="0 0 440 460" role="presentation"></svg>
+</div>
+<script src="js/fatos.js"></script>
+<script>
+  // the four thermometers of the opening figure, frozen at the end: the level under DP-SGD (V3), the dashed tick at the
+  // raw level (V0), the diamond where the raw run stopped early lands, and a canary riding each level.
+  const F = window.FATOS, NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, pai) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (pai) pai.appendChild(e); return e; };
+  const svg = document.getElementById('quadro');
+  const defs = el('defs', {}, svg);
+  const ave = el('g', { id: 'ave' }, defs);
+  el('path', { d: 'M27 46 V54.5 M35 46 V54.5', stroke: '#e8843a', 'stroke-width': 2.6, 'stroke-linecap': 'round', fill: 'none' }, ave);
+  el('path', { d: 'M15 35.5 L3.5 30 L5.5 43.5 Z', fill: '#b97f00', stroke: '#b97f00', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }, ave);
+  el('ellipse', { cx: 29, cy: 36.5, rx: 18.5, ry: 12.5, fill: '#f0b400' }, ave);
+  el('circle', { cx: 43, cy: 24.5, r: 10.8, fill: '#f0b400' }, ave);
+  el('path', { d: 'M51.4 21 L61 25.2 L51.4 29.4 Z', fill: '#e8843a', stroke: '#e8843a', 'stroke-width': 1.2, 'stroke-linejoin': 'round' }, ave);
+  el('path', { d: 'M16.5 35.5 C24.5 28 37 30 41.5 40.5 C32 47.5 20.5 45.5 16.5 35.5 Z', fill: '#b97f00' }, ave);
+  el('circle', { cx: 45, cy: 22.5, r: 2.5, fill: '#17222c' }, ave);
+  el('circle', { cx: 45.9, cy: 21.6, r: 0.8, fill: '#f9f8f3' }, ave);
+  const grade = el('pattern', { id: 'g', width: 20, height: 20, patternUnits: 'userSpaceOnUse' }, defs);
+  el('circle', { cx: 2, cy: 2, r: 1, fill: 'rgba(23, 34, 44, 0.15)' }, grade);
+  el('rect', { width: 440, height: 460, fill: 'url(#g)' }, svg);
+  const pb = 56, Y0 = 380, ytop = Y0 - 5 * pb, cx = [60, 160, 260, 360], R = 28;
+  const Y = (v) => Y0 - v * pb;
+  for (let b = 0; b <= 5; b++) el('path', { d: `M12 ${Y(b)} H430`, stroke: 'rgba(23, 34, 44, 0.1)' }, svg);
+  el('path', { d: `M12 ${Y(1)} H430`, stroke: '#52606b', 'stroke-width': 1.6, 'stroke-dasharray': '7 5' }, svg);
+  const E = F.exposure;
+  for (let i = 0; i < 4; i++) {
+    const c = cx[i], bulbo = Y0 + 6 + R * 0.88, v3 = E.v3[i], v0 = E.v0[i];
+    const land = v0 - (F.matched.share[i] / 100) * (v0 - E.v1[i]);
+    el('circle', { cx: c, cy: bulbo, r: R + 7, fill: '#f4f3ee', stroke: '#17222c', 'stroke-width': 2 }, svg);
+    el('rect', { x: c - 19, y: ytop - 16, width: 38, height: Y0 + 26 - ytop, rx: 19, fill: '#f4f3ee', stroke: '#17222c', 'stroke-width': 2 }, svg);
+    el('rect', { x: c - 17.6, y: Y0 - 40, width: 35.2, height: 52, fill: '#f4f3ee' }, svg);
+    const cp = el('clipPath', { id: 'cp' + i }, defs);
+    el('circle', { cx: c, cy: bulbo, r: R }, cp);
+    el('rect', { x: c - 11, y: ytop - 4, width: 22, height: Y0 + 22 - ytop, rx: 11 }, cp);
+    el('circle', { cx: c, cy: bulbo, r: R, fill: '#c2391f' }, svg);
+    const gl = el('g', { 'clip-path': `url(#cp${i})` }, svg);
+    el('rect', { x: c - 11, y: Y(v3), width: 22, height: Y0 + 16 - Y(v3), fill: '#c2391f' }, gl);
+    el('rect', { x: c - 6.5, y: ytop, width: 3.4, height: Y0 - ytop + 10, rx: 1.7, fill: 'rgba(255,255,255,0.35)' }, gl);
+    el('path', { d: `M${c - 27} ${Y(v0)} H${c + 27}`, stroke: '#c2391f', 'stroke-width': 2.2, 'stroke-dasharray': '3 3' }, svg);
+    el('path', { d: `M${c + 19} ${Y(v3)} H${c + 54}`, stroke: '#17222c', 'stroke-width': 1.7 }, svg);
+    const a = el('g', { transform: `translate(${c + 36} ${Y(v3)}) scale(0.46) translate(-30 -54.5)` }, svg);
+    el('use', { href: '#ave' }, a);
+    const d = el('g', { transform: `translate(${c - 36} ${Y(land)})` }, svg);
+    el('path', { d: 'M8 0 H16', stroke: '#17222c', 'stroke-width': 1.4, 'stroke-dasharray': '2 2' }, d);
+    el('path', { d: 'M0 -9 L9 0 L0 9 L-9 0Z', fill: '#f0b400', stroke: '#17222c', 'stroke-width': 1.8, 'stroke-linejoin': 'round' }, d);
+  }
+</script>
+</body>
+</html>

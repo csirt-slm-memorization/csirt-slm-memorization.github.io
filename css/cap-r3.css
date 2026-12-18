@@ -1,0 +1,32 @@
+/* Result 3: one plot of F1-macro, lollipops under a threshold, the legend. */
+.cc-r3 .cc-vista { padding: clamp(16px, 2.2vw, 34px) clamp(14px, 2.4vw, 40px) clamp(16px, 2.2vw, 30px); }
+
+.r3-quadro { position: relative; width: 100%; }
+.r3-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.r3-t { font-family: var(--serif); fill: var(--nanquim); font-size: 16px; }
+.r3-t-eixo { fill: var(--sepia); font-variant-numeric: lining-nums tabular-nums; }
+.r3-t-it { font-style: italic; }
+.r3-t-sub { fill: var(--sepia); font-size: 14.5px; font-variant-numeric: lining-nums; }
+.r3-t-nome { font-weight: 650; font-size: 18px; }
+.r3-t-nome2 { fill: var(--sepia); font-size: 18px; }
+.r3-t-rot { font-size: 15.5px; font-style: italic; font-variant-numeric: lining-nums; }
+.r3-t-forte { font-weight: 650; font-style: normal; }
+.r3-t-longe { fill: rgba(150, 45, 22, 0.9); font-style: italic; font-size: 18px; paint-order: stroke; stroke: rgba(236, 235, 228, 0.9); stroke-width: 5px; stroke-linejoin: round; }
+.r3-ponto { cursor: default; }
+.r3-ponto:hover circle { stroke-width: 2.6; }
+.cc-b-estreito .r3-t { font-size: 15px; }
+.cc-b-estreito .r3-t-sub { font-size: 12px; }
+.cc-b-estreito .r3-t-nome, .cc-b-estreito .r3-t-nome2 { font-size: 15px; }
+.cc-b-estreito .r3-t-longe { font-size: 14px; }
+
+.r3-leg { list-style: none; margin: clamp(10px, 1.4vw, 18px) 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px clamp(14px, 2vw, 28px); font-size: clamp(0.82rem, 0.25vw + 0.76rem, 0.98rem); color: var(--sepia); }
+.r3-leg li { display: inline-flex; align-items: center; gap: 0.5em; }
+.r3-k { display: inline-block; flex: none; }
+.r3-k-raw, .r3-k-anon, .r3-k-oco { width: 13px; height: 13px; border-radius: 50%; border: 1.3px solid var(--nanquim); }
+.r3-k-raw { background: var(--ouro); }
+.r3-k-anon { background: var(--pseudo); }
+.r3-k-oco { background: var(--carta); border: 2.4px solid var(--ouro-escuro); width: 14px; height: 14px; }
+.r3-k-banda { width: 20px; height: 12px; border-radius: 2px; background: rgba(240, 180, 0, 0.25); border: 1px dashed rgba(127, 92, 0, 0.6); }
+.r3-k-lim { width: 22px; height: 0; border-top: 3px solid var(--vermelho); }
+.r3-k-alea { width: 22px; height: 0; border-top: 2px dashed var(--sepia); }
+.r3-k-maio { width: 22px; height: 0; border-top: 2px dotted var(--sepia); }

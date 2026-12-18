@@ -1,0 +1,37 @@
+/* Result 2: the identifier turning into a slug, one plot with two attacks, the legend. */
+.cc-r2 .cc-vista { padding: clamp(16px, 2.2vw, 34px) clamp(14px, 2.4vw, 40px) clamp(16px, 2.2vw, 30px); }
+
+.r2-ident { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px clamp(8px, 1.4vw, 18px); padding-bottom: clamp(14px, 1.8vw, 22px); margin-bottom: clamp(6px, 1vw, 12px); border-bottom: 1px dashed var(--regua); font-size: clamp(0.8rem, 0.32vw + 0.72rem, 1.1rem); }
+.r2-ident code { font-family: var(--mono); font-size: 0.98em; padding: 0.4em 0.75em; border-radius: 4px; background: rgba(var(--tinta-rgb), 0.07); border: 1px solid rgba(var(--tinta-rgb), 0.18); color: var(--nanquim); white-space: nowrap; }
+.r2-orig { border-color: rgba(var(--vermelho-rgb), 0.55) !important; background: rgba(var(--vermelho-rgb), 0.07) !important; }
+.r2-slug { border-color: rgba(var(--pseudo-rgb), 0.6) !important; background: rgba(var(--pseudo-rgb), 0.09) !important; }
+.r2-hex { font-weight: 400; display: inline-block; min-width: 8ch; text-align: left; color: var(--pseudo-escuro); }
+.r2-seta { display: inline-flex; color: var(--sepia-clara); }
+.r2-chave { display: inline-flex; align-items: center; gap: 0.45em; font-size: 0.86em; font-style: italic; color: var(--pseudo-escuro); padding: 0.35em 0.8em; border-radius: 999px; border: 1px solid rgba(var(--pseudo-rgb), 0.5); background: rgba(var(--pseudo-rgb), 0.07); }
+.r2-esquema { position: absolute; right: 0; bottom: -11px; }
+
+.r2-quadro { position: relative; width: 100%; }
+.r2-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.r2-t { font-family: var(--serif); fill: var(--nanquim); font-size: 16px; }
+.r2-t-eixo { fill: var(--sepia); font-variant-numeric: lining-nums tabular-nums; }
+.r2-t-it { font-style: italic; }
+.r2-t-val { font-weight: 650; font-size: 17px; font-variant-numeric: lining-nums tabular-nums; text-anchor: middle; }
+.r2-t-chip { font-weight: 650; font-size: 16.5px; fill: var(--vermelho); font-variant-numeric: lining-nums tabular-nums; }
+.r2-t-sub { fill: var(--sepia); font-style: italic; font-size: 15px; }
+.r2-t-nome { font-weight: 650; font-size: 18px; }
+.r2-t-nome2 { font-size: 18px; fill: var(--sepia); }
+.r2-t-faixa { fill: var(--pseudo-escuro); font-size: 15px; font-variant-numeric: lining-nums; }
+.r2-ponto { cursor: default; }
+.cc-b-estreito .r2-t { font-size: 15px; }
+.cc-b-estreito .r2-t-val { font-size: 13px; }
+.cc-b-estreito .r2-t-sub { font-size: 13px; }
+.cc-b-estreito .r2-t-nome, .cc-b-estreito .r2-t-nome2 { font-size: 15px; }
+
+.r2-leg { list-style: none; margin: clamp(10px, 1.4vw, 18px) 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px clamp(14px, 2vw, 28px); font-size: clamp(0.82rem, 0.25vw + 0.76rem, 0.98rem); color: var(--sepia); }
+.r2-leg li { display: inline-flex; align-items: center; gap: 0.5em; }
+.r2-k { display: inline-block; flex: none; }
+.r2-k-bruto { width: 14px; height: 14px; background: var(--vermelho); border-radius: 2px; }
+.r2-k-anon { width: 14px; height: 14px; border-radius: 2px; border: 1.4px solid var(--vermelho); background: repeating-linear-gradient(135deg, var(--vermelho) 0 2px, #f4d9d1 2px 5px); }
+.r2-k-slug { width: 13px; height: 13px; border-radius: 50%; background: var(--pseudo); border: 1.3px solid var(--nanquim); }
+.r2-k-piso { width: 22px; height: 0; border-top: 2px dashed var(--sepia); }
+.r2-k-faixa { width: 20px; height: 12px; border-radius: 3px; background: rgba(var(--pseudo-rgb), 0.14); border: 1.2px dashed rgba(var(--pseudo-rgb), 0.7); }

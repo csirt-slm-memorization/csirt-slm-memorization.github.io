@@ -1,0 +1,68 @@
+/* Opening figure: the steps, the run and the four thermometers, the legend and the three numbers. */
+.cc-abertura .cc-vista { padding: clamp(14px, 2vw, 30px) clamp(16px, 3vw, 52px) clamp(14px, 2vw, 28px); }
+
+.ab-passos { list-style: none; margin: 0 auto clamp(10px, 1.6vw, 20px); padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 10px; }
+.ab-passos li {
+  display: inline-flex; align-items: center; gap: 0.5em; font-size: clamp(0.82rem, 0.3vw + 0.74rem, 1.02rem); line-height: 1;
+  padding: 0.5em 0.95em 0.5em 0.75em; border: 1px solid var(--regua); border-radius: 999px; color: var(--sepia);
+  background: rgba(249, 248, 243, 0.45); transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.ab-passo-ic { display: inline-flex; }
+.ab-passos li.feito { color: var(--nanquim); border-color: rgba(var(--tinta-rgb), 0.5); }
+.ab-passos li.ativo { background: var(--nanquim); border-color: var(--nanquim); color: var(--papel); }
+
+.ab-quadro { position: relative; width: 100%; max-width: 1180px; margin: 0 auto; }
+.ab-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ab-svg text { font-family: var(--serif); fill: var(--nanquim); }
+.ab-tubo { cursor: default; }
+
+/* the type inside the drawing, in drawing units (the drawing scales with the figure) */
+.ab-t-peq { font-size: 14px; fill: var(--sepia) !important; }
+.ab-t-it { font-style: italic; }
+.ab-t-forte { font-weight: 650; fill: var(--nanquim) !important; }
+.ab-t-num { font-variant-numeric: lining-nums tabular-nums; }
+.ab-t-sc { font-variant: small-caps; letter-spacing: 0.08em; }
+.ab-t-med { font-size: 22px; font-weight: 650; }
+.ab-t-grande { font-size: 72px; font-weight: 600; letter-spacing: -0.01em; font-variant-numeric: lining-nums tabular-nums; }
+.ab-t-mono { font-family: var(--mono) !important; font-size: 15px; fill: var(--nanquim); transition: opacity 0.35s; }
+.ab-t-leitura { font-size: 24px; font-weight: 650; }
+.ab-chip { transition: none; }
+.cc-b-estreito .ab-t-peq { font-size: 17px; }
+.cc-b-estreito .ab-t-grande { font-size: 64px; }
+.cc-b-estreito .ab-t-mono { font-size: 17px; }
+.cc-b-estreito .ab-t-leitura { font-size: 26px; }
+.cc-b-estreito .ab-t-med { font-size: 24px; }
+
+.ab-esquema { position: absolute; left: 0; bottom: 4px; }
+.cc-b-estreito .ab-esquema { left: auto; right: 0; top: -2px; bottom: auto; }
+
+/* legend */
+.ab-leg { list-style: none; margin: clamp(10px, 1.6vw, 18px) auto 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px clamp(14px, 2vw, 30px); font-size: clamp(0.82rem, 0.25vw + 0.76rem, 0.98rem); color: var(--sepia); }
+.ab-leg li { display: inline-flex; align-items: center; gap: 0.5em; }
+.ab-leg svg { flex: none; overflow: visible; }
+
+/* the three numbers */
+.ab-numeros { list-style: none; margin: clamp(14px, 2vw, 26px) 0 0; padding: clamp(12px, 1.6vw, 20px) 0 0; border-top: 1px dashed var(--regua); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 2vw, 40px); }
+.ab-numeros li { display: grid; grid-template-rows: auto auto 1fr; justify-items: start; gap: 0.3em; padding: 6px 10px 10px; line-height: 1.22; }
+.ab-n-ic { color: var(--ouro-escuro); display: inline-flex; }
+.ab-numeros li:nth-child(2) .ab-n-ic { color: var(--pseudo-escuro); }
+.ab-numeros li:nth-child(3) .ab-n-ic { color: var(--vermelho); }
+.ab-n-num { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.1em 0.22em; }
+.ab-n { display: inline-block; font-weight: 600; font-size: clamp(2.3rem, 2.5vw + 0.7rem, 4.3rem); line-height: 1; letter-spacing: -0.01em; }
+.ab-u { font-size: clamp(1.2rem, 1vw + 0.7rem, 1.9rem); font-weight: 600; margin-left: -0.1em; }
+.ab-a { font-size: clamp(1rem, 0.7vw + 0.6rem, 1.5rem); font-style: italic; color: var(--sepia); margin: 0 0.1em; }
+.ab-n-txt { font-size: clamp(0.95rem, 0.35vw + 0.85rem, 1.26rem); color: var(--nanquim); max-width: 22em; }
+.ab-numeros li:nth-child(1) .ab-n, .ab-numeros li:nth-child(1) .ab-u { color: var(--ouro-escuro); }
+.ab-numeros li:nth-child(2) .ab-n, .ab-numeros li:nth-child(2) .ab-u { color: var(--pseudo-escuro); }
+.ab-numeros li:nth-child(3) .ab-n { color: var(--vermelho); }
+
+@media (max-width: 760px) {
+  .ab-numeros { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ab-numeros li { grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; align-items: center; column-gap: 12px; row-gap: 4px; padding: 10px 6px 12px; }
+  .ab-n-txt { grid-column: 1 / -1; max-width: none; }
+  .ab-numeros li + li { border-top: 1px dashed var(--regua); }
+  .ab-n { font-size: 2.1rem; }
+  .ab-passos li { font-size: 0.74rem; padding: 0.45em 0.7em 0.45em 0.55em; }
+  .ab-passo-ic svg { width: 14px; height: 14px; }
+  .ab-leg { font-size: 0.8rem; }
+}
