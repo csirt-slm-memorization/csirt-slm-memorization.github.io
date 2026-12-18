@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.598 --> 00:00:05.452
+Decompondo a redução de memorização no ajuste fino com privacidade de modelos pequenos,
+
+00:00:05.454 --> 00:00:07.735
+para equipes de resposta a incidentes.
+
+00:00:09.322 --> 00:00:14.140
+Equipes de resposta a incidentes treinam modelos com varreduras de vulnerabilidades.
+
+00:00:14.717 --> 00:00:18.957
+Elas trazem endereços e nomes da rede, e o modelo pode decorá-los.
+
+00:00:20.142 --> 00:00:23.868
+Os autores plantaram 20 canários, identificadores falsos,
+
+00:00:23.868 --> 00:00:28.529
+nos dados de treino e tentaram extraí-los de 96 versões de quatro modelos.
+
+00:00:29.714 --> 00:00:33.366
+A exposição mede, em bits, o quanto o modelo decorou.
+
+00:00:33.943 --> 00:00:35.527
+Perto de 1 é o acaso.
+
+00:00:36.718 --> 00:00:40.609
+O treino bruto tem cerca de 2.400 atualizações.
+
+00:00:41.187 --> 00:00:46.678
+A pilha de proteção, que treina em 4 bits e com lotes maiores, tem cerca de 300.
+
+00:00:47.257 --> 00:00:50.488
+A exposição cai de 36 a 66%.
+
+00:00:51.666 --> 00:00:54.731
+Mas parar o treino bruto em cerca de 300 atualizações
+
+00:00:54.731 --> 00:00:59.777
+já reproduz de 66 a 132% dessa queda, 100% em média.
+
+00:01:00.950 --> 00:01:04.685
+E o DP-SGD, que dá garantia formal de privacidade?
+
+00:01:05.263 --> 00:01:07.304
+Ele não reduz mais a exposição.
+
+00:01:08.482 --> 00:01:12.735
+A pseudonimização troca cada endereço e nome por um código com chave secreta.
+
+00:01:13.312 --> 00:01:17.023
+A exposição do original cai de 40 a 61%.
+
+00:01:18.222 --> 00:01:20.336
+E o código não vira um novo alvo.
+
+00:01:20.912 --> 00:01:25.802
+Perguntando por ele, o modelo fica a até 0,65 bits do acaso.
+
+00:01:26.978 --> 00:01:30.558
+Na prática, a pseudonimização tira o original dos dados.
+
+00:01:31.135 --> 00:01:35.748
+O DP-SGD vale pela garantia formal, não por reduzir a exposição.

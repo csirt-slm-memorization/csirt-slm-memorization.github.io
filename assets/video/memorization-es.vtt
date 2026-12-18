@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.598 --> 00:00:05.778
+Descomponiendo la reducción de memorización en el ajuste fino con privacidad de modelos pequeños,
+
+00:00:05.778 --> 00:00:08.131
+para equipos de respuesta a incidentes.
+
+00:00:09.706 --> 00:00:12.134
+Los equipos de respuesta a incidentes entrenan
+
+00:00:12.134 --> 00:00:14.668
+modelos con escaneos de vulnerabilidades.
+
+00:00:15.245 --> 00:00:19.329
+Traen direcciones y nombres de la red, y el modelo puede memorizarlos.
+
+00:00:20.526 --> 00:00:24.360
+Los autores plantaron 20 canarios, identificadores falsos,
+
+00:00:24.360 --> 00:00:29.755
+en los datos de entrenamiento e intentaron extraerlos de 96 versiones de cuatro modelos.
+
+00:00:30.938 --> 00:00:34.698
+La exposición mide, en bits, cuánto memorizó el modelo.
+
+00:00:35.275 --> 00:00:37.040
+Cerca de 1 es el azar.
+
+00:00:38.230 --> 00:00:42.795
+El entrenamiento crudo hace cerca de 2.400 actualizaciones.
+
+00:00:43.372 --> 00:00:49.139
+La pila de protección, que entrena en 4 bits y con lotes grandes, hace cerca de 300.
+
+00:00:49.719 --> 00:00:53.407
+La exposición cae de 36 a 66%.
+
+00:00:54.594 --> 00:00:58.308
+Pero detener el entrenamiento crudo en cerca de 300 actualizaciones
+
+00:00:58.308 --> 00:01:04.303
+ya reproduce de 66 a 132% de esa caída, 100% en promedio.
+
+00:01:05.486 --> 00:01:09.474
+¿Y el DP-SGD, que da garantía formal de privacidad?
+
+00:01:10.064 --> 00:01:12.056
+No reduce más la exposición.
+
+00:01:13.234 --> 00:01:17.919
+La seudonimización cambia cada dirección y nombre por un código con clave secreta.
+
+00:01:18.497 --> 00:01:22.485
+La exposición del original cae de 40 a 61%.
+
+00:01:23.670 --> 00:01:26.192
+Y el código no se vuelve un nuevo objetivo.
+
+00:01:26.769 --> 00:01:31.947
+Al preguntar por él, el modelo queda dentro de 0,65 bits del azar.
+
+00:01:33.146 --> 00:01:37.206
+En la práctica, la seudonimización saca el original de los datos.
+
+00:01:37.784 --> 00:01:42.817
+El DP-SGD vale por la garantía formal, no por reducir la exposición.

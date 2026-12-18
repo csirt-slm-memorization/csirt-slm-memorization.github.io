@@ -1,0 +1,64 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:04.325
+Decomposing Memorization Reduction in Privacy-Preserving Fine-Tuning
+
+00:00:04.325 --> 00:00:07.921
+of small language models for security incident response teams.
+
+00:00:09.036 --> 00:00:12.607
+Incident response teams train models on vulnerability scans.
+
+00:00:12.712 --> 00:00:16.761
+They carry addresses and names from the network, and a model can memorize them.
+
+00:00:17.480 --> 00:00:20.813
+The authors planted 20 canaries, fake identifiers,
+
+00:00:20.813 --> 00:00:25.217
+in the training data and tried to extract them from 96 versions of four models.
+
+00:00:25.924 --> 00:00:29.519
+Exposure measures, in bits, how much the model memorized.
+
+00:00:29.624 --> 00:00:30.915
+Near 1 is chance.
+
+00:00:31.632 --> 00:00:34.749
+Raw training makes about 2,400 updates.
+
+00:00:34.854 --> 00:00:39.908
+The protection stack, which trains in 4 bits with larger batches, makes about 300.
+
+00:00:40.013 --> 00:00:43.303
+Exposure falls by 36 to 66%.
+
+00:00:44.012 --> 00:00:47.112
+But stopping raw training at about 300 updates already
+
+00:00:47.112 --> 00:00:52.889
+reproduces 66 to 132% of that drop, 100% on average.
+
+00:00:53.608 --> 00:00:57.473
+And DP-SGD, which gives a formal privacy guarantee?
+
+00:00:57.578 --> 00:00:59.985
+It does not lower exposure any further.
+
+00:01:00.708 --> 00:01:05.063
+Pseudonymization swaps every address and name for a code made with a secret key.
+
+00:01:05.168 --> 00:01:08.911
+Exposure of the original falls by 40 to 61%.
+
+00:01:09.608 --> 00:01:11.831
+And the code does not become a new target.
+
+00:01:11.935 --> 00:01:16.315
+Asked for it, the model stays within 0.65 bits of chance.
+
+00:01:17.020 --> 00:01:20.542
+In practice, pseudonymization takes the original out of the data.
+
+00:01:20.646 --> 00:01:25.676
+DP-SGD is worth it for the formal guarantee, not for lowering exposure.
